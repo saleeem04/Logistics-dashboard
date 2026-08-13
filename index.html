@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alphabet Global Logistics Hub</title>
+    <!-- Google Fonts: Outfit (brand/headings) & Inter (UI text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons for clean, modern vector iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Highcharts core & exporting scripts for rich visual analytics -->
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/highcharts-more.js"></script>
+    <script src="https://code.highcharts.com/modules/solid-gauge.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+
+    <!-- Custom CSS styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <span class="logo-dot blue"></span>
+                    <span class="logo-dot red"></span>
+                    <span class="logo-dot yellow"></span>
+                    <span class="logo-dot green"></span>
+                </div>
+                <h2>Google Ops</h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-section="overview">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="menu-item" data-section="shipments">
+                    <i data-lucide="package"></i>
+                    <span>Shipment Tracker</span>
+                </a>
+                <a href="#" class="menu-item" data-section="warehouses">
+                    <i data-lucide="warehouse"></i>
+                    <span>Warehouses</span>
+                </a>
+                <a href="#" class="menu-item" data-section="fleet">
+                    <i data-lucide="truck"></i>
+                    <span>Fleet & Logistics</span>
+                </a>
+                <a href="#" class="menu-item" data-section="analytics">
+                    <i data-lucide="trending-up"></i>
+                    <span>Market Integration</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-info">
+                    <span class="status-indicator online"></span>
+                    <span class="status-text">Sim Active</span>
+                </div>
+                <button class="btn btn-icon" id="open-new-shipment-btn" title="New Shipment">
+                    <i data-lucide="plus"></i>
+                    <span>Create Shipment</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">Operations Overview</h1>
+                    <p class="subtitle" id="page-subtitle">Real-time logistics analytics driven by Alphabet market performance</p>
+                </div>
+                
+                <div class="header-right">
+                    <!-- Simulation Controls -->
+                    <div class="sim-panel">
+                        <div class="sim-status">
+                            <span class="sim-label">Simulation Date:</span>
+                            <span class="sim-date" id="sim-date">Loading...</span>
+                        </div>
+                        <div class="sim-actions">
+                            <button class="btn-sim" id="sim-play-pause" title="Play/Pause Simulation">
+                                <i data-lucide="pause"></i>
+                            </button>
+                            <button class="btn-sim" id="sim-speed" title="Adjust Speed">
+                                <span class="speed-text">1x</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search bar -->
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="global-search" placeholder="Search tracking ID, city...">
+                    </div>
+
+                    <!-- Profile -->
+                    <div class="profile-badge">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Profile" class="avatar">
+                        <div class="profile-details">
+                            <span class="name">Salim Ops</span>
+                            <span class="role">Logistics Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Sections (Swapped dynamically via JS) -->
+            <div class="sections-container">
+                
+                <!-- SECTION: OVERVIEW -->
+                <section id="section-overview" class="dashboard-section active">
+                    <!-- KPI Cards Row -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card hover-glow">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Active In-Transit</span>
+                                <div class="kpi-icon blue-glow"><i data-lucide="navigation"></i></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-active">0</div>
+                            <div class="kpi-footer">
+                                <span class="trend positive" id="trend-active"><i data-lucide="arrow-up-right"></i> +4.2%</span>
+                                <span class="trend-label">vs last month</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card hover-glow">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Cargo Value</span>
+                                <div class="kpi-icon yellow-glow"><i data-lucide="dollar-sign"></i></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-value">0</div>
+                            <div class="kpi-footer">
+                                <span class="trend positive" id="trend-value"><i data-lucide="arrow-up-right"></i> +1.8%</span>
+                                <span class="trend-label">correlated with stock price</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card hover-glow">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Success Rate</span>
+                                <div class="kpi-icon green-glow"><i data-lucide="check-circle-2"></i></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-success">98.4%</div>
+                            <div class="kpi-footer">
+                                <span class="trend neutral" id="trend-success"><i data-lucide="minus"></i> Stable</span>
+                                <span class="trend-label">Target: 98%</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card hover-glow">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Active Dispatches</span>
+                                <div class="kpi-icon red-glow"><i data-lucide="trending-up"></i></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-stock-volume">0</div>
+                            <div class="kpi-footer">
+                                <span class="trend positive" id="trend-volume"><i data-lucide="arrow-up-right"></i> +12%</span>
+                                <span class="trend-label">correlated with GOOGL volume</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="charts-grid-two">
+                        <div class="chart-card glass-panel" id="stock-logistics-chart-card">
+                            <div class="chart-header">
+                                <h3>3-Year Operations Volume vs Google Stock Performance</h3>
+                                <div class="chart-actions">
+                                    <span class="chart-legend-badge blue-dot">Shipment Volume</span>
+                                    <span class="chart-legend-badge yellow-dot">GOOGL Stock Price</span>
+                                </div>
+                            </div>
+                            <div class="chart-container" id="stock-logistics-chart"></div>
+                        </div>
+
+                        <div class="chart-card glass-panel" id="status-donut-card">
+                            <div class="chart-header">
+                                <h3>Shipment Distribution by Status</h3>
+                            </div>
+                            <div class="chart-container" id="status-donut-chart"></div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid-three">
+                        <div class="chart-card glass-panel">
+                            <div class="chart-header">
+                                <h3>Global Warehouse Utilization</h3>
+                            </div>
+                            <div class="chart-container" id="warehouse-bar-chart"></div>
+                        </div>
+                        
+                        <div class="chart-card glass-panel">
+                            <div class="chart-header">
+                                <h3>Transit Methods Efficiency</h3>
+                            </div>
+                            <div class="chart-container" id="transit-efficiency-chart"></div>
+                        </div>
+
+                        <!-- Active Exceptions list -->
+                        <div class="chart-card glass-panel flex-column scroll-container">
+                            <div class="chart-header">
+                                <h3>Critical Shipments & Exceptions</h3>
+                                <span class="badge badge-error" id="exception-badge-count">0</span>
+                            </div>
+                            <div class="exceptions-list" id="exceptions-list-container">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Overview Table -->
+                    <div class="data-table-container glass-panel">
+                        <div class="table-header">
+                            <h3>Live Shipments Log</h3>
+                            <button class="btn btn-secondary btn-sm" id="view-all-shipments-btn">
+                                <span>Go to Shipment Tracker</span>
+                                <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tracking ID</th>
+                                        <th>Origin</th>
+                                        <th>Destination</th>
+                                        <th>Cargo Type</th>
+                                        <th>Carrier / Method</th>
+                                        <th>Status</th>
+                                        <th>Timeline Progress</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="overview-shipments-tbody">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: SHIPMENT TRACKER -->
+                <section id="section-shipments" class="dashboard-section">
+                    <div class="shipment-split-layout">
+                        <!-- Left Panel: List & Filters -->
+                        <div class="shipment-list-panel glass-panel">
+                            <div class="panel-header-sticky">
+                                <div class="filter-controls">
+                                    <div class="search-box filter-search">
+                                        <i data-lucide="search"></i>
+                                        <input type="text" id="shipment-filter-search" placeholder="Search Tracking ID, Origin, Destination...">
+                                    </div>
+                                    <div class="filter-dropdowns">
+                                        <select class="filter-select" id="shipment-filter-status">
+                                            <option value="all">All Statuses</option>
+                                            <option value="In Transit">In Transit</option>
+                                            <option value="Delivered">Delivered</option>
+                                            <option value="Pending">Pending</option>
+                                            <option value="Exception">Exception</option>
+                                        </select>
+                                        <select class="filter-select" id="shipment-filter-carrier">
+                                            <option value="all">All Carriers</option>
+                                            <option value="Google Air">Google Air</option>
+                                            <option value="Waymo Ground">Waymo Ground</option>
+                                            <option value="Ocean Freight">Ocean Freight</option>
+                                            <option value="Autonomous Drone">Autonomous Drone</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="shipment-items-list" id="tracker-shipment-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Live Tracking & Details -->
+                        <div class="shipment-detail-panel glass-panel">
+                            <div class="empty-state-detail" id="empty-detail-state">
+                                <i data-lucide="package-open" class="empty-icon animate-float"></i>
+                                <h3>No Shipment Selected</h3>
+                                <p>Select a shipment from the tracker list to display real-time telemetry, routing, and transit milestones.</p>
+                            </div>
+                            
+                            <div class="shipment-detail-content hidden" id="shipment-detail-content">
+                                <div class="detail-header">
+                                    <div class="detail-title-block">
+                                        <div class="title-with-badge">
+                                            <h2 id="detail-tracking-id">T-GOOG-82834</h2>
+                                            <span class="status-badge" id="detail-status-badge">In Transit</span>
+                                        </div>
+                                        <p class="detail-subtitle">Carrier: <strong id="detail-carrier-name">Waymo Ground</strong> | Weight: <span id="detail-weight">4,200 kg</span></p>
+                                    </div>
+                                    <div class="detail-header-actions">
+                                        <button class="btn btn-outline btn-sm" id="detail-reroute-btn">
+                                            <i data-lucide="git-branch"></i> Reroute
+                                        </button>
+                                        <button class="btn btn-sm btn-error" id="detail-incident-btn">
+                                            <i data-lucide="alert-triangle"></i> Flag Incident
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Live Interactive Route Map -->
+                                <div class="live-map-card">
+                                    <div class="map-overlay-kpis">
+                                        <div class="map-kpi">
+                                            <span class="kpi-label">Current Velocity</span>
+                                            <span class="kpi-val" id="detail-velocity">78 km/h</span>
+                                        </div>
+                                        <div class="map-kpi">
+                                            <span class="kpi-label">Distance Remaining</span>
+                                            <span class="kpi-val" id="detail-distance-rem">1,280 km</span>
+                                        </div>
+                                        <div class="map-kpi">
+                                            <span class="kpi-label">ETA</span>
+                                            <span class="kpi-val" id="detail-eta-text">Jul 12, 14:35</span>
+                                        </div>
+                                    </div>
+                                    <div class="map-canvas-container">
+                                        <canvas id="route-map-canvas"></canvas>
+                                    </div>
+                                </div>
+
+                                <!-- Delivery Timeline / Milestones -->
+                                <div class="delivery-timeline-card">
+                                    <h3>Transit Progression Milestones</h3>
+                                    <div class="timeline-stepper">
+                                        <div class="timeline-step" id="step-ordered">
+                                            <div class="step-circle"><i data-lucide="file-text"></i></div>
+                                            <div class="step-content">
+                                                <div class="step-title">Order Placed</div>
+                                                <div class="step-date" id="step-ordered-date">Jul 08, 08:00</div>
+                                                <div class="step-desc">Order verification & stock allocation finalized.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="timeline-step" id="step-processed">
+                                            <div class="step-circle"><i data-lucide="archive"></i></div>
+                                            <div class="step-content">
+                                                <div class="step-title">Processed at Hub</div>
+                                                <div class="step-date" id="step-processed-date">Jul 08, 11:30</div>
+                                                <div class="step-desc">Packaged & sorted at Regional Fulfilment Center.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="timeline-step" id="step-intransit">
+                                            <div class="step-circle"><i data-lucide="truck"></i></div>
+                                            <div class="step-content">
+                                                <div class="step-title">In Transit</div>
+                                                <div class="step-date" id="step-intransit-date">Jul 08, 14:00</div>
+                                                <div class="step-desc">Departed origin facility, moving toward gateway.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="timeline-step" id="step-outfordelivery">
+                                            <div class="step-circle"><i data-lucide="map-pin"></i></div>
+                                            <div class="step-content">
+                                                <div class="step-title">Out for Delivery</div>
+                                                <div class="step-date" id="step-outfordelivery-date">--</div>
+                                                <div class="step-desc">Loaded onto final dispatch carrier.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="timeline-step" id="step-delivered">
+                                            <div class="step-circle"><i data-lucide="check-square"></i></div>
+                                            <div class="step-content">
+                                                <div class="step-title">Delivered</div>
+                                                <div class="step-date" id="step-delivered-date">--</div>
+                                                <div class="step-desc">Signed & verified at destination.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Cargo Metadata -->
+                                <div class="cargo-details-grid">
+                                    <div class="detail-box">
+                                        <span class="box-label">Origin Facility</span>
+                                        <span class="box-val" id="detail-origin-full">Mountain View (HQ) Datacenter</span>
+                                    </div>
+                                    <div class="detail-box">
+                                        <span class="box-label">Destination Address</span>
+                                        <span class="box-val" id="detail-destination-full">Dublin Ops Hub, Ireland</span>
+                                    </div>
+                                    <div class="detail-box">
+                                        <span class="box-label">Package Cargo Contents</span>
+                                        <span class="box-val" id="detail-contents-list">15x Google Custom Tensor v5 TPU Racks, Server Chassis</span>
+                                    </div>
+                                    <div class="detail-box">
+                                        <span class="box-label">Insured Value (Calculated)</span>
+                                        <span class="box-val" id="detail-cargo-val">$245,000.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: WAREHOUSES -->
+                <section id="section-warehouses" class="dashboard-section">
+                    <div class="warehouse-dashboard-layout">
+                        <!-- Gauges & Alerts at top -->
+                        <div class="warehouse-grid" id="warehouse-cards-container">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                        
+                        <!-- Inventory alert thresholds -->
+                        <div class="inventory-alerts-panel glass-panel">
+                            <div class="panel-title-with-actions">
+                                <h3>Critical Inventory / Stock Restock Alerts</h3>
+                                <button class="btn btn-secondary btn-xs" id="trigger-restock-all-btn">
+                                    <i data-lucide="refresh-cw"></i> Auto-Restock Low Items
+                                </button>
+                            </div>
+                            <div class="alerts-table-wrapper">
+                                <table class="alerts-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Item Model</th>
+                                            <th>Category</th>
+                                            <th>Location</th>
+                                            <th>In Stock</th>
+                                            <th>Min Safety Limit</th>
+                                            <th>Utilization Gauge</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inventory-alerts-tbody">
+                                        <!-- Dynamically generated rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: FLEET -->
+                <section id="section-fleet" class="dashboard-section">
+                    <div class="fleet-layout">
+                        <div class="kpi-grid container-kpis">
+                            <div class="kpi-card simple-kpi">
+                                <span class="kpi-title">Total Active Fleet</span>
+                                <div class="flex-align-between">
+                                    <span class="large-num" id="fleet-kpi-total">42</span>
+                                    <div class="fleet-icons-row">
+                                        <span class="fleet-sub"><i data-lucide="plane"></i> 8 Air</span>
+                                        <span class="fleet-sub"><i data-lucide="truck"></i> 24 Ground</span>
+                                        <span class="fleet-sub"><i data-lucide="ship"></i> 10 Ocean</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kpi-card simple-kpi">
+                                <span class="kpi-title">Fleet Efficiency (CO2)</span>
+                                <div class="flex-align-between">
+                                    <span class="large-num" id="fleet-kpi-efficiency">8.4 kg/km</span>
+                                    <span class="badge badge-success">-14.2% YoY</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card simple-kpi">
+                                <span class="kpi-title">Autonomous (Waymo/Drone) Utilization</span>
+                                <div class="flex-align-between">
+                                    <span class="large-num" id="fleet-kpi-autonomous">76.2%</span>
+                                    <span class="badge badge-blue">Target: 80%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fleet Table -->
+                        <div class="fleet-details-card glass-panel">
+                            <div class="table-header">
+                                <h3>Fleet Vehicle Monitoring Panel</h3>
+                                <div class="filter-controls flex-gap">
+                                    <button class="btn btn-outline btn-xs active" data-fleet-filter="all">All Vehicles</button>
+                                    <button class="btn btn-outline btn-xs" data-fleet-filter="Air">Air Cargo</button>
+                                    <button class="btn btn-outline btn-xs" data-fleet-filter="Ground">Waymo Ground</button>
+                                    <button class="btn btn-outline btn-xs" data-fleet-filter="Ocean">Ocean Cargo</button>
+                                    <button class="btn btn-outline btn-xs" data-fleet-filter="Drone">Autonomous Drones</button>
+                                </div>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="fleet-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Vehicle Callsign</th>
+                                            <th>Category</th>
+                                            <th>Status</th>
+                                            <th>Current Speed / Altitude</th>
+                                            <th>Active Cargo Weight</th>
+                                            <th>Fuel / Battery Level</th>
+                                            <th>Assigned Route</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="fleet-tbody">
+                                        <!-- Dynamically generated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: ANALYTICS / GOOGLE DATA -->
+                <section id="section-analytics" class="dashboard-section">
+                    <div class="analytics-layout">
+                        <div class="intro-card glass-panel">
+                            <h2>Alphabet Inc. (GOOGL) Market Data Correlation</h2>
+                            <p>This panel shows the underlying historical data from July 2023 to July 2026 used to drive the operations volume. In this dashboard, daily dispatches are mapped to Google's trade volume (scaled to match operations), and cargo insurance valuations are derived from Google's closing stock price trends, showcasing a live, market-driven enterprise logistics dashboard model.</p>
+                        </div>
+                        
+                        <div class="charts-grid-two">
+                            <div class="chart-card glass-panel" id="detailed-stock-chart-card">
+                                <div class="chart-header">
+                                    <h3>Historical Alphabet Stock Price (GOOGL) - Last 3 Years</h3>
+                                </div>
+                                <div class="chart-container" id="detailed-stock-chart"></div>
+                            </div>
+                            
+                            <div class="chart-card glass-panel" id="detailed-volume-chart-card">
+                                <div class="chart-header">
+                                    <h3>Historical Daily Trading Volume vs Shipment Dispatches</h3>
+                                </div>
+                                <div class="chart-container" id="detailed-volume-chart"></div>
+                            </div>
+                        </div>
+
+                        <div class="data-table-container glass-panel">
+                            <div class="table-header">
+                                <h3>Google Stock Price Data Logs</h3>
+                                <div class="table-actions">
+                                    <span class="text-secondary" id="total-days-logged">782 days logged</span>
+                                </div>
+                            </div>
+                            <div class="table-wrapper table-fixed-height">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Trading Date</th>
+                                            <th>Open Price ($)</th>
+                                            <th>High Price ($)</th>
+                                            <th>Low Price ($)</th>
+                                            <th>Close Price ($)</th>
+                                            <th>Trading Volume</th>
+                                            <th>Implied Daily Shipments</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="analytics-stock-tbody">
+                                        <!-- Dynamic historical rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: CREATE NEW SHIPMENT -->
+    <div class="modal-overlay hidden" id="new-shipment-modal">
+        <div class="modal-card glass-panel animated-scale-up">
+            <div class="modal-header">
+                <h3>Dispatch New Google Hardware Shipment</h3>
+                <button class="btn btn-close-modal" id="close-new-shipment-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="new-shipment-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="form-origin">Origin Hub</label>
+                        <select id="form-origin" required>
+                            <option value="Mountain View">Mountain View (HQ)</option>
+                            <option value="New York">New York Hub</option>
+                            <option value="Dublin">Dublin Gateway</option>
+                            <option value="Singapore">Singapore APAC Hub</option>
+                            <option value="Tokyo">Tokyo North Asia Hub</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-destination">Destination Hub</label>
+                        <select id="form-destination" required>
+                            <option value="Dublin">Dublin Gateway</option>
+                            <option value="Mountain View">Mountain View (HQ)</option>
+                            <option value="New York">New York Hub</option>
+                            <option value="Singapore">Singapore APAC Hub</option>
+                            <option value="Tokyo">Tokyo North Asia Hub</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-carrier">Carrier Method</label>
+                        <select id="form-carrier" required>
+                            <option value="Waymo Ground">Waymo Ground (Autonomous Truck)</option>
+                            <option value="Google Air">Google Air (Premium Air Cargo)</option>
+                            <option value="Ocean Freight">Ocean Freight (Eco Shipping)</option>
+                            <option value="Autonomous Drone">Autonomous Drone (Local Courier)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-cargo">Cargo Contents</label>
+                        <input type="text" id="form-cargo" placeholder="e.g. Pixel 10 Devices, TPU Server Racks" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-weight">Cargo Weight (kg)</label>
+                        <input type="number" id="form-weight" min="1" max="100000" placeholder="e.g. 1500" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-value">Customs Insurance Value ($)</label>
+                        <input type="number" id="form-value" min="100" max="10000000" placeholder="Auto-calculated if blank">
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <button type="button" class="btn btn-secondary" id="form-cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Dispatch Shipment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script Entrypoint -->
+    <script src="app.js"></script>
+</body>
+</html>
